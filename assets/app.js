@@ -25,12 +25,12 @@
     scope: 'pax', curr: 'cny', upg: new Set(), checks: {}, sheetOpen: false
   };
   const AREA = {
-    famiana: 'Cua Lap · 西岸', airport: 'PQC · 岛东南', chuanchuan: 'Sao Mai Hill · Dương Đông',
+    famiana: 'Cua Lap · 西岸', airport: 'PQC · 岛东南', safari: 'Bãi Dài · 岛北 ĐT974', chuanchuan: 'Sao Mai Hill · Dương Đông',
     nightmarket: 'Dương Đông 中心', dintau: 'Dương Đông 河口', crabhouse: 'Dương Đông 中心',
     'on-the-rock': 'Mango Bay · Ông Lang', versailles: 'Cua Lap · 西岸', sunsetsanato: 'Long Beach 中段'
   };
   const PIN_LABELS = {
-    famiana: '法米亚纳 · 大本营', airport: 'PQC 机场', chuanchuan: 'Chuồn Chuồn · 日落咖啡',
+    famiana: '法米亚纳 · 大本营', airport: 'PQC 机场', safari: 'Vinpearl Safari · 动物园', chuanchuan: 'Chuồn Chuồn · 日落咖啡',
     nightmarket: '富国岛夜市', dintau: 'Dinh Cau · Plan B', crabhouse: 'Crab House · 蟹',
     'on-the-rock': 'On the Rock · 日落晚餐', versailles: 'Versailles · 泥浆+SPA', sunsetsanato: 'Sunset Sanato · 备选'
   };
@@ -128,6 +128,7 @@
     { lat: 10.2745, lon: 103.9510, text: 'ÔNG LANG', sub: '', align: 'start', dx: 12, dy: 0, cls: 'geo-label' },
     { lat: 10.1180, lon: 103.9750, text: 'LONG BEACH', sub: '西岸长沙滩', align: 'middle', dx: 0, dy: 0, cls: 'geo-label' },
     { lat: 10.0360, lon: 104.0120, text: 'AN THỚI', sub: '', align: 'middle', dx: 0, dy: 0, cls: 'geo-label' },
+    { lat: 10.3450, lon: 103.8760, text: 'BÃI DÀI', sub: 'Vinpearl Safari · ĐT974', align: 'middle', dx: 0, dy: 0, cls: 'geo-label' },
     { lat: 10.4050, lon: 103.9740, text: 'GÀNH DẤU', sub: '北端 · 道路施工至 2027', align: 'middle', dx: 0, dy: 0, cls: 'geo-label' },
     { lat: 10.2430, lon: 103.9210, text: '泰国湾', sub: '西岸日落方向', align: 'start', dx: 0, dy: 0, cls: 'geo-label sea' }
   ];
@@ -158,7 +159,11 @@
   function viewForDay(dayKey) {
     const narrow = mapW < 650;
     if (STATE.viewMode === 'island' && ISLAND_KM) return fitFor(ISLAND_KM, narrow ? 26 : 46, narrow ? 38 : 48, 16);
-    if (dayKey === 'all') return fitFor(COAST_KM, narrow ? 34 : 74, narrow ? 44 : 54, 60);
+    if (dayKey === 'all') {
+      // 全部路线：适配所有图钉（含岛北 Safari），不再只看西岸圈
+      const allPts = D.pois.map(p => POIKM[p.id]).filter(Boolean);
+      return fitFor(boundsOfKms(allPts), narrow ? 34 : 74, narrow ? 44 : 54, 60);
+    }
     const d = DAY[Number(dayKey)];
     if (!d) return fitFor(COAST_KM, 60, 50, 60);
     const pts = d.stops.map(id => POIKM[id]).filter(Boolean);
@@ -286,14 +291,14 @@
   function showLabel(p) {
     if (STATE.selected === p.id) return true;
     if (STATE.viewMode === 'island') return false;
-    if (STATE.day === 'all') return ['famiana', 'airport', 'chuanchuan', 'nightmarket', 'on-the-rock'].includes(p.id);
+    if (STATE.day === 'all') return ['famiana', 'airport', 'safari', 'chuanchuan', 'nightmarket', 'on-the-rock'].includes(p.id);
     const n = Number(STATE.day);
     if (!p.days.includes(n)) return false;
     if (p.role === 'backup') return false;
-    if (n === 4 && p.id === 'famiana') return true;
+    if ((n === 3 || n === 4) && p.id === 'famiana') return true;
     return true;
   }
-  const SHOW_ALL = ["famiana", "airport", "chuanchuan", "nightmarket", "on-the-rock"];
+  const SHOW_ALL = ["famiana", "airport", "safari", "chuanchuan", "nightmarket", "on-the-rock"];
   function orderPins() {
     return D.pois.slice().sort((a, b) => {
       const score = p => (STATE.selected === p.id ? 60 : 0) + (isMuted(p) ? 0 : 10) + (p.role === "backup" ? 2 : p.role === "home" ? 8 : 5) + (p.days.includes(Number(STATE.day)) ? 4 : 0) + (SHOW_ALL.includes(p.id) ? 8 : 0);
@@ -529,20 +534,20 @@
       `<p>${esc(p.price.text)}</p><small class="dp-include">${esc(p.price.include)}</small></div>` +
       `<div class="detail-block"><h4>预约 / 怎么安排</h4><p>${esc(p.booking)}</p></div>` +
       `<div class="detail-caution"><h4>注意事项</h4><ul>${p.cautions.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` +
-      `<div class="detail-sources"><h4>坐标与来源</h4><p class="coord-note">${esc(p.coordNote)} ${esc(p.coordSource)}</p><ul>${sourcesHtml(p)}</ul></div>`;
+      `<div class="detail-sources"><h4>坐标与来源</h4><p class="coord-note">${esc(p.coords[0].toFixed(4))}°N, ${esc(p.coords[1].toFixed(4))}°E · ${esc(p.coordNote)} ${esc(p.coordSource)}</p><ul>${sourcesHtml(p)}</ul></div>`;
   }
   function overviewHtml() {
     const m = mon();
     const daysHtml = D.days.map(d => `<button type="button" class="ov-day" data-pick-day="${d.id}" style="--c:${d.color};--soft:${d.soft};"><i>${d.id}</i><span><b>${esc(d.theme)}</b><small>${esc(d.outingsLabel)} · 人均 ${esc(d.budgetText)}</small></span><span class="ov-arrow">→</span></button>`).join('');
     return `<div class="detail-head">` +
-      `<div class="detail-kicker"><span class="detail-daydot" style="background:var(--gold)"></span><span>五日总览 · 西岸度假圈</span></div>` +
+      `<div class="detail-kicker"><span class="detail-daydot" style="background:var(--gold)"></span><span>五日总览 · 西岸圈 + 岛北 Safari</span></div>` +
       `<h3 class="detail-title">每天只做半件事，<br>其余时间都算数。</h3>` +
-      `<p class="day-sum-quote" style="--c:var(--gold);">五天四晚不换酒店；真正外出的只有 3 个半天段：D2 傍晚–夜、D3 傍晚、D4 上午–午后。</p>` +
-      `<div class="overvew-stats"><div><b>4 晚</b><span>同一家大本营<br>不搬行李</span></div><div><b>3 段</b><span>外出半日段<br>其余都在酒店</span></div><div><b>9 个</b><span>地图点位<br>7 主线 + 2 备选</span></div></div>` +
+      `<p class="day-sum-quote" style="--c:var(--gold);">五天四晚不换酒店；外出只有 4 个半天段：D2 傍晚–夜、D3 上午（Safari 动物园）、D4 上午与傍晚——其中只有 D3 一次早起。</p>` +
+      `<div class="overvew-stats"><div><b>4 晚</b><span>同一家大本营<br>不搬行李</span></div><div><b>4 段</b><span>外出半日段<br>其余都在酒店</span></div><div><b>10 个</b><span>地图点位<br>8 主线 + 2 备选</span></div></div>` +
       `<div class="day-month-tip"><b>${m.label} · 日落约 ${m.sunset}</b>　${esc(m.note)} ${esc(m.tip)}</div>` +
       `<div class="ov-days">${daysHtml}</div>` +
       `<div class="day-sum-foot"><b>用法：</b>点上面的某一天，地图会放大到当天路线；点图钉看价格与注意事项。也可以直接点地图上的线。星号不是重点：星星越少，越躺平。</div>` +
-      `<div class="backup-box"><b>做选择时记住：</b>你们选了「躺平优先」，所以缆车+香岛、跳岛浮潜、Safari 都没排进主线。不是漏掉——是留给下次。</div>`;
+      `<div class="backup-box"><b>做选择时记住：</b>你们点名的动物园（Vinpearl Safari）已排进 D3 上午；仍没排的是缆车+香岛与跳岛浮潜。看完 Safari 若还有体力，可自选加票去隔壁 VinWonders / Grand World——是备选，不是主线。</div>`;
   }
   function dayDetailHtml(d) {
     const m = mon();
@@ -554,8 +559,8 @@
     }).join('');
     let extra = '';
     if (d.id === 2) extra = `<div class="backup-box"><b>Plan B · 订不到 Chuồn Chuồn：</b>17:00 去 <button type="button" class="tl-poi-link" data-poi-link="dintau">Dinh Cau 礁石古寺</button> 看免费日落，18:20 步行约 5 分钟入夜市。人少、零咖啡钱，同样不赶。</div>`;
-    if (d.id === 3) extra = `<div class="backup-box"><b>订不到 / 大雨：</b>不硬赶。把今晚换回酒店或 Cua Lap 沙滩看日落；或把预算挪到 D4 加长按摩。<button type="button" class="tl-poi-link" data-poi-link="sunsetsanato">Sunset Sanato 仅作备选 →</button></div>`;
-    if (d.id === 4) extra = `<div class="backup-box"><b>起不来 / 想更懒：</b>把 Versailles 换到 14:00 下午场，Crab House 改到晚餐；或午餐回酒店轻食，把预算留给第二场 SPA。</div>`;
+    if (d.id === 3) extra = `<div class="backup-box"><b>Safari 当天取舍：</b>表演与游园车时刻会因天气调整，入园先拍当日时刻牌，别硬凑；赶不上 10:00 动物秀就专心逛步行区，不补下午场。看完若还有体力，可自选加票去隔壁 VinWonders / Grand World（另购票，默认不排）。</div>`;
+    if (d.id === 4) extra = `<div class="backup-box"><b>起不来 / 想更懒：</b>把 Versailles 换到 14:00 下午场，On the Rock 保持 17:00；或傍晚晚餐改回酒店，把预算留给第二场 SPA。<button type="button" class="tl-poi-link" data-poi-link="sunsetsanato">Sunset Sanato 仅作备选 →</button></div>`;
     return `<div class="detail-head" style="--c:${d.color};">` +
       `<div class="detail-kicker"><span class="detail-daydot"></span><span>DAY ${d.id} · ${esc(d.short)}</span><span class="prec-badge prec-medium">${esc(d.intensityLabel.split('·')[0].trim())}</span></div>` +
       `<h3 class="detail-title">${esc(d.theme)}</h3>` +
@@ -745,7 +750,7 @@
   function poiRankLabel(p) {
     if (p.role === 'home') return '大本营 · 全程锚点';
     if (p.role === 'backup') return p.id === 'dintau' ? 'D2 Plan B · 免费日落' : '备选 · 长滩拍照';
-    const top = { chuanchuan: 'D2 Top1 · 最近的日落咖啡', nightmarket: 'D2 Top1 · 夜市海鲜', 'on-the-rock': 'D3 Top1 · 日落晚餐', versailles: 'D4 Top1 · 泥浆+SPA', crabhouse: 'D4 Top1 · 蟹宴午餐', airport: 'D1/D5 · 接机/送机' };
+    const top = { safari: 'D3 主锚点 · 动物园半日', chuanchuan: 'D2 Top1 · 最近的日落咖啡', nightmarket: 'D2 Top1 · 夜市海鲜', 'on-the-rock': 'D4 Top1 · 日落晚餐', versailles: 'D4 Top1 · 泥浆+SPA', crabhouse: 'D3 Top1 · 蟹宴晚午餐', airport: 'D1/D5 · 接机/送机' };
     return top[p.id] || `主线 D${p.primaryDay}`;
   }
   function renderAppendix() {
