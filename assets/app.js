@@ -21,7 +21,7 @@
   const DAY = Object.fromEntries(D.days.map(d => [d.id, d]));
   const MONTH = D.months;
   const STATE = {
-    day: 'all', month: '1', viewMode: 'coast', selected: null,
+    day: 'all', month: '1', viewMode: 'coast', selected: null, pop: null, popBelow: false,
     scope: 'pax', curr: 'cny', upg: new Set(), checks: {}, sheetOpen: false
   };
   const AREA = {
@@ -343,6 +343,49 @@
     return html;
   }
 
+  /* ==================== ON-MAP POPUP ==================== */
+  function mapPopHtml() {
+    if (!STATE.pop) return '';
+    const p = POI[STATE.pop];
+    if (!p) return '';
+    const pr = p.price;
+    const priceTxt = pr.vnd ? vndRange(pr.vnd) : (pr.basis.includes('免费') ? '免费' : '房费已付');
+    const cny = pr.vnd ? ' ≈ ' + cnyRange(pr.vnd) : '';
+    return `<div class="map-pop" id="mapPop" role="dialog" aria-label="${esc(p.nameZh)} 快速信息">` +
+      `<button type="button" class="pop-x" data-pop-act="close" aria-label="关闭弹窗">✕</button>` +
+      `<div class="pop-kicker">${esc(p.kindLabel)}</div>` +
+      `<div class="pop-title">${esc(p.nameZh)}</div>` +
+      `<div class="pop-price">${esc(priceTxt)}<small>${esc(cny)}${pr.unit ? ' · ' + esc(pr.unit) : ''}</small></div>` +
+      `<p class="pop-line">${esc(p.tagline)}</p>` +
+      `<div class="pop-act"><button type="button" class="pop-btn" data-pop-act="detail">完整详情</button><button type="button" class="pop-btn" data-pop-act="copy">复制坐标</button></div>` +
+      `</div>`;
+  }
+  function positionMapPop() {
+    const el = $('mapPop');
+    if (!el || !STATE.pop) return;
+    const p = POI[STATE.pop];
+    if (!p) { STATE.pop = null; return; }
+    const [x, y] = projectKm(POIKM[p.id]);
+    if (!inView(x, y, 30)) { STATE.pop = null; el.remove(); return; }
+    const w = el.offsetWidth || 250, h = el.offsetHeight || 150;
+    const left = clamp(x, w / 2 + 10, mapW - w / 2 - 10);
+    let top = y - 30, below = false;
+    if (top - h < 8) { top = y + 36; below = true; }
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(top) + 'px';
+    el.classList.toggle('below', below);
+  }
+  function toggleMapPop(id) {
+    if (!POI[id]) return;
+    STATE.pop = STATE.pop === id ? null : id;
+    renderMap();
+  }
+  function closeMapPop() {
+    if (!STATE.pop) return;
+    STATE.pop = null;
+    renderMap();
+  }
+
   function renderMap() {
     const svg = $('mapSvg');
     if (!svg || mapW < 10) return;
@@ -365,6 +408,16 @@
     h += buildPins();
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = h;
+    // 就地弹窗是 HTML 覆盖层（不能放进 SVG 命名空间），挂在视口上
+    let popEl = $('mapPop');
+    if (STATE.pop) {
+      const html = mapPopHtml();
+      if (!popEl) { popEl = document.createElement('div'); $('mapViewport').appendChild(popEl); }
+      popEl.outerHTML = html;
+      positionMapPop();
+    } else if (popEl) {
+      popEl.remove();
+    }
 
     // Scale bar
     const targetKm = 88 / view.s;
@@ -452,14 +505,15 @@
     svg.addEventListener('click', ev => {
       if (DRAG.suppresClick) { DRAG.suppresClick = false; return; }
       const pin = ev.target.closest ? ev.target.closest('[data-poi]') : null;
-      if (pin) { selectPoi(pin.getAttribute('data-poi'), true); return; }
+      if (pin) { toggleMapPop(pin.getAttribute('data-poi')); return; }
       const route = ev.target.closest ? ev.target.closest('[data-route-day]') : null;
       if (route) { selectDay(route.getAttribute('data-route-day'), { openSheet: true, scrollToMap: false, source: 'route' }); return; }
+      closeMapPop();
     });
     svg.addEventListener('keydown', ev => {
       if (ev.key !== 'Enter' && ev.key !== ' ') return;
       const pin = ev.target.closest ? ev.target.closest('[data-poi]') : null;
-      if (pin) { ev.preventDefault(); selectPoi(pin.getAttribute('data-poi'), true); return; }
+      if (pin) { ev.preventDefault(); toggleMapPop(pin.getAttribute('data-poi')); return; }
       const route = ev.target.closest ? ev.target.closest('[data-route-day]') : null;
       if (route) { ev.preventDefault(); selectDay(route.getAttribute('data-route-day'), { openSheet: true, scrollToMap: false, source: 'route' }); }
     });
@@ -479,6 +533,38 @@
     $('zoomIn').addEventListener('click', () => zoomMap(1.35));
     $('zoomOut').addEventListener('click', () => zoomMap(1 / 1.35));
     $('mapReset').addEventListener('click', () => focusView(true));
+    $('mapFull').addEventListener('click', toggleMapFull);
+    const fsHandler = () => {
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      const use = document.querySelector('#mapFull use');
+      if (use) use.setAttribute('href', fsEl ? '#i-shrink' : '#i-expand');
+      $('mapFull').setAttribute('aria-label', fsEl ? '退出地图全屏' : '地图全屏');
+      setTimeout(() => { if (measureMap()) { const t = viewForDay(STATE.day); view.x = t.x; view.y = t.y; view.s = t.s; renderMap(); } }, 90);
+    };
+    document.addEventListener('fullscreenchange', fsHandler);
+    document.addEventListener('webkitfullscreenchange', fsHandler);
+
+    const vpEl = $('mapViewport');
+    vpEl.addEventListener('click', ev => {
+      const act = ev.target.closest ? ev.target.closest('[data-pop-act]') : null;
+      if (!act) return;
+      const kind = act.getAttribute('data-pop-act');
+      const p = POI[STATE.pop];
+      if (kind === 'close') { closeMapPop(); return; }
+      if (!p) return;
+      if (kind === 'copy') {
+        copyText(p.coords[0].toFixed(6) + ', ' + p.coords[1].toFixed(6)).then(ok2 => {
+          $('mapTip').innerText = ok2 ? '已复制坐标：' + p.coords[0].toFixed(6) + ', ' + p.coords[1].toFixed(6) : '复制失败，请手动长按坐标';
+        });
+        return;
+      }
+      if (kind === 'detail') {
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        const go = () => { closeMapPop(); selectPoi(p.id, true); };
+        if (fsEl) { const ex = document.exitFullscreen || document.webkitExitFullscreen; Promise.resolve(ex.call(document)).then(go, go); }
+        else go();
+      }
+    });
 
     if (typeof ResizeObserver === 'function') {
       const ro = new ResizeObserver(() => { if (measureMap()) { const target = viewForDay(STATE.day); view.x = target.x; view.y = target.y; view.s = target.s; renderMap(); } });
@@ -487,6 +573,23 @@
       window.addEventListener('resize', () => { if (measureMap()) { const target = viewForDay(STATE.day); view.x = target.x; view.y = target.y; view.s = target.s; renderMap(); } });
     }
   }
+  function toggleMapFull() {
+    const card = $('mapCard');
+    if (card.classList.contains('is-max')) {
+      card.classList.remove('is-max');
+      document.body.classList.remove('has-maxmap');
+      setTimeout(() => { if (measureMap()) { const t = viewForDay(STATE.day); view.x = t.x; view.y = t.y; view.s = t.s; renderMap(); } }, 60);
+      return;
+    }
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    const req = card.requestFullscreen || card.webkitRequestFullscreen;
+    if (req) { const pr = req.call(card); if (pr && pr.catch) pr.catch(() => {}); return; }
+    card.classList.add('is-max');
+    document.body.classList.add('has-maxmap');
+    setTimeout(() => { if (measureMap()) { const t = viewForDay(STATE.day); view.x = t.x; view.y = t.y; view.s = t.s; renderMap(); } }, 60);
+  }
+
   function zoomMap(factor) {
     if (viewAnimation) { window.cancelAnimationFrame(viewAnimation); viewAnimation = null; }
     view.s = clamp(view.s * factor, mapW > 700 ? 7 : 5.2, 230);
@@ -607,6 +710,7 @@
     if (dayKey !== 'all' && !DAY[Number(dayKey)]) return;
     STATE.day = dayKey;
     STATE.selected = null;
+    STATE.pop = null;
     DRAG.hoverPoi = null;
     STATE.viewMode = 'coast';
     syncDayUi();
@@ -621,6 +725,7 @@
   }
   function setViewMode(mode) {
     STATE.viewMode = mode === 'island' ? 'island' : 'coast';
+    STATE.pop = null;
     syncDayUi();
     focusView(true);
   }
@@ -655,9 +760,11 @@
     }
   }
 
-  /* ==================== DAY CARDS ==================== */
+  /* ==================== DAY CARDS / PAGE TABS ==================== */
   function renderDayCards() {
-    $('dayCards').innerHTML = D.days.map(d => {
+    const dcEl = $('dayCards');
+    if (!dcEl) return;
+    dcEl.innerHTML = D.days.map(d => {
       const dots = Array.from({ length: 5 }, (_, i) => i < d.intensity ? '<i class="dc-dot on"></i>' : '<i class="dc-dot"></i>').join('');
       return `<button type="button" class="day-card" data-day-card="${d.id}" aria-pressed="${STATE.day === String(d.id)}" style="--c:${d.color};--soft:${d.soft};">` +
         `<div class="dc-top"><div class="dc-num">${String(d.id).padStart(2, '0')}<small>DAY · 2027 旱季</small></div><div class="dc-int" aria-label="体力 ${d.intensity} / 5">${dots}</div></div>` +
@@ -666,6 +773,14 @@
         `<div class="dc-foot"><span><b>${esc(d.outingsLabel)}</b>${esc(d.budgetText)}</span><span class="dc-go">看这天 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></span></div>` +
         `</button>`;
     }).join('');
+  }
+
+  function renderDayIndex() {
+    const el = $('dayIndex');
+    if (!el) return;
+    el.innerHTML =
+      `<button type="button" class="idx-tab idx-all" data-day-tab="all" aria-pressed="${STATE.day === 'all'}"><i>◎</i><span>总览</span></button>` +
+      D.days.map(d => `<button type="button" class="idx-tab" data-day-tab="${d.id}" aria-pressed="${STATE.day === String(d.id)}" style="--c:${d.color};"><i>${d.id}</i><span>${esc(d.short)}</span></button>`).join('');
   }
 
   /* ==================== BUDGET ==================== */
@@ -779,9 +894,15 @@
       const b = ev.target.closest ? ev.target.closest('[data-view]') : null;
       if (b) setViewMode(b.getAttribute('data-view'));
     });
-    $('dayCards').addEventListener('click', ev => {
+    const dcEl = $('dayCards');
+    if (dcEl) dcEl.addEventListener('click', ev => {
       const b = ev.target.closest ? ev.target.closest('[data-day-card]') : null;
       if (b) selectDay(b.getAttribute('data-day-card'), { openSheet: true, scrollToMap: true, source: 'card' });
+    });
+    const diEl = $('dayIndex');
+    if (diEl) diEl.addEventListener('click', ev => {
+      const b = ev.target.closest ? ev.target.closest('[data-day-tab]') : null;
+      if (b) selectDay(b.getAttribute('data-day-tab'), { openSheet: false, scrollToMap: false, source: 'tab' });
     });
     $('detailPanel').addEventListener('click', ev => {
       const pk = ev.target.closest ? ev.target.closest('[data-pick-day]') : null;
@@ -826,6 +947,7 @@
   function init() {
     loadChecks();
     buildTabs();
+    renderDayIndex();
     renderStatus();
     renderDayCards();
     renderBudget();

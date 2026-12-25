@@ -9,6 +9,10 @@
 双击 **`index.html`** 即可，用 Chromium 内核浏览器或 Edge 均可。不需要启动服务器或安装任何东西；不需要联网（来源链接与网页按钮除外）。
 
 - **地图**：默认「全部路线」视野自动包住全部 10 个点（西岸度假带 + 岛北 Safari）；右上有「全岛」看真实海岸线全貌。图钉含新增的 **Vinpearl Safari · 动物园**（Bãi Dài / ĐT974），区域标签新增 BÃI DÀI。
+- **就地弹窗**：点任意图钉在地图上直接弹出小卡片（类型/价格/一句话亮点/坐标复制/完整详情），拖动缩放时跟随图钉，靠近边缘自动翻转；空点或 ✕ 关闭。
+- **全屏**：缩放按钮组最下方新增全屏键（或按 F）：地图卡铺满屏幕，工具栏与月份条保留，再点一次或 Esc 退出；弹窗在全屏内同样可用。
+- **页签翻页**：地图与详情之间是一条竖式索引页签（总览 + D1–D5，当天色条、楷体竖排字），点签即翻到那一天；手机上变成地图上方的横向页签条，取代旧版「五日节奏带」。
+- **手帐皮肤**（v2.1）：方格纸底、钢笔蓝黑 + 印泥朱红 + 牛皮纸贴块、邮戳与和纸胶带装饰、日卡船票化、避坑便利贴瀑布流、TopK 合订为一只「贴纸袋」、预算两卡合订为一本记账本——装饰都对应信息（印章=出发章、胶带=贴住的便签、锯齿=撕票根）。
 - **选天**：点地图上方的日标签，或放大镜图下的一条路线，或点下方「五日节奏带」的日卡；地图会平滑缩放到当天路线（Day 3 会放大到 Famiana→Safari→Crab House 的南北长线），右侧（手机是底部抽屉）显示当天时间线。
 - **点图钉**：看为什么去、价格（VND + 约合人民币）、怎么去、预约、注意事项、坐标与来源。
 - **1–4 月切换**：更新当月日落时间、月均天气/雨量、春节提示与日落入座建议（1 月起每月提示附 Safari 出发提醒）。
@@ -21,7 +25,8 @@
 | 文件 | 内容 |
 |---|---|
 | `index.html` | 唯一入口：页面结构、静态文案、所有交互挂点（含新增爪印图标 i-paw） |
-| `assets/style.css` | 版式、地图 SVG 样式、响应式布局（离线可读） |
+| `assets/style.css` | 版式、地图 SVG 样式、响应式布局（离线可读；基础层） |
+| `assets/journal.css` | **旅行手帐皮肤 + 结构改版覆盖层**（v2.1）：方格纸底、印泥红/钢笔蓝黑/牛皮纸 token、页签栏、记账本、便利贴瀑布流、地图弹窗与全屏样式 |
 | `assets/app.js` | 地图投影/缩放/拖动/绘图、详情、预算、勾选与月切换逻辑（「全部路线」视野改为适配全部图钉） |
 | `assets/data.js` | **单一数据源**：10 个 POI、5 天时间线、1–4 月数据、预算（10 项）、注意事项（11 条）、行前勾选（9 项）、来源（29 条） |
 | `assets/geodata.js` | 本地地理底图数据：海岸线、沙滩、河流与部分道路（OpenStreetMap GeoJSON 投影成公里；v2 追加 4 段真实 Đường tỉnh 974 几何） |
@@ -74,18 +79,18 @@
 
 ## 测试记录（本地 Chromium · agent-browser/CDP，2026-12-25）
 
-- 桌面 1440×905 实际渲染：`32 / 32` 通过——10 图钉（含 Safari 爪印图钉与标签）、Day 3 日签/日卡/路线点击联动、Safari 详情（价格区间 800k–950k、数值坐标 10.3371/103.8912、注意事项、14:00/15:00 冲突标注、来源）、4 个月切换、全岛/全路线视野（全岛不裁 Safari）、预算人均/4 人 × ¥/₫（4 人 ¥6,778–9,889 / ₫ 24.4M–35.6M）、5 项升级全勾 ¥2,386–3,639、callout 核心区间 ¥1,694–2,472、行前勾选存取与清空、附录 10 行、11 张注意事项卡、9 项勾选清单、无横向溢出、无运行时报错。
-- 真实 CDP 鼠标点击：点中 Safari 图钉圆心（.pin-core）打开详情 ✓。
-- 手机 390×844 模拟：`9 / 9` 通过——无页面横向溢出、日标签不强制弹层、日卡打开底部抽屉（内容含 Safari）、关闭按钮/遮罩关闭、图钉打开详情抽屉、地图卡宽 358px 内、预算 4 人切换；（注：抽屉内容断言需等 `visibility` 过渡约 400ms 后读取，属测试时序而非应用缺陷）。
-- 最终 QA `6 / 6`：① 真实鼠标点中 Safari 图钉；② `file://` 直接打开完整初始化；③ 只加载本地资源（scripts=geodata/data/app，css=style.css，无任何 CDN/瓦片）；④ `handbook.html` 6 张表（POI 表头 11 列 × 11 行数据、5 张日表 5 列）且 CSS 59 条规则解析无错；⑤ 手机与桌面均无横向溢出；⑥ 运行期 console/page errors 为 0。
-- 勾选持久化：勾选「safari」项 → 刷新后仍勾选（进度 1/9）→ 取消恢复空。
+- **v2.1 结构改版回归**：桌面 1440×905 `16 / 16`——页签栏 6 枚（总览+D1–D5）点击翻页且 aria-pressed 同步、旧「五日节奏带」已移除、记账本合订（预算行/升级勾选/总额/callout 全部正常，4 人 ¥6,778–9,889、升级 5/5 ¥2,386–3,639）、贴纸袋单卡 3 列 + why 批注条、避坑瀑布流 column-count 2、页签切 Day 3 后地图徽章/详情/视野同步、Safari 图钉弹窗与详情互通、无横向溢出、无运行时报错。
+- **弹窗与全屏**：图钉点击 → 就地弹窗（名称/价格区间/坐标换算/两枚操作键），贴近地图顶边自动翻转到图钉下方；再点同一图钉关闭；切天自动关闭；「完整详情」在全屏中点击会先退出全屏再打开侧栏。全屏键真实 CDP 点击：`fullscreenElement` 生效、视口 614→771px、按钮图标 expand⇄shrink 随状态切换、Esc/再点退出；`requestFullscreen` 的 Promise 已加兜底，不产生未处理 rejection。
+- 手帐皮肤：journal.css 加载后 body 方格纸背景、行李牌牛皮纸+倾斜+胶带、邮戳 SVG 渲染、便利贴三色轮换、楷体眉标、地图浅海纸面全部经计算样式断言验证；`prefers-reduced-motion` 下倾斜装饰自动关闭。
+- 手机 390×844：无页面横向溢出、页签变横向条且位于地图上方（order:-1）、弹窗/抽屉/预算正常。
+- 勾选持久化与 `file://` 直开、只加载本地资源（geodata/data/app/style/journal 五个本地文件）复测通过；console/page errors 为 0。
 
 ## 插件工具复测（2026-12-25）
 
 - `travel_search_catalog`：成功（Phu Quoc / Bãi Dài，maps+ota+reviews+ticketing+official 五桶）。摘要确认官方价 950k/710k（2025-12 口径）、VinWonders+Safari 组合 1.7M/1.3M（2026-07 口径）、Klook「Last entry 15:00」「含 Safari Bus 09:30–15:20」；与官方订票文章的「14:00 停止入园」冲突，已按「区间/需复核」标注。
 - `travel_search_social`：成功（Safari 主题，五桶）。**桶内为第三方博客/OTA 摘要（pullman、radisson、bring-you、trvlogue、carolblog 等），非小红书正文**；据此补充的证据：OTA 分「纯入场票/含游园车票」两档、免费 VinBus（Grand World↔Safari V4.1/V5.1）、群鸟飞舞秀等；未宣称平台热度。
 - `travel_verify_poi`：成功（Vinpearl Safari，address/hours/tickets/booking/sessions/restrictions/status 七项）。返回官方联系页「admission ends 3:00 PM」与官方订票文章「14:00」的冲突证据，两者都在页面保留。
-- `web_call search.run`：**失败**（deepseek 后端 API key 401 无效）；本轮改用 `web_search` + `web_fetch` + `travel_*` 完成全部检索，官方页（vinwonders.com、vinpearl.com、booking.vinpearl.com）均为直接抓取原文。
+- `web_call search.run`：**两次复测均失败**（2026-12-25 上午与下午各一次，均为 deepseek 后端 HTTP 401：宿主注入的 API key `****ebfb` 无效）——这是 key 配置问题，非 travel 插件故障；本轮改用 `web_search` + `web_fetch` + `travel_*` 完成检索，官方页（vinwonders.com、vinpearl.com、booking.vinpearl.com）均为直接抓取原文。页面「证据页」卡已按此口径改写。
 - `travel_plan_route`：本轮已用新 10 POI 复跑一次（days=5, pace=relaxed, driving=false），返回的骨架仍只按区聚类：把 Safari 排到 Day 2、Crab House/Versailles 列为未使用、Day 5 留空——**审阅后未采用**，保留按票务时刻与车程人工编排的行程（D3 唯一早起锚点 + 顺路蟹宴）。工具调用问题闭环，网页价格/坐标/行程未因此改写。
 - `web_fetch` Overpass API：成功（OSM way/node 级坐标复核 + ĐT974 道路几何）；OSM 数据版权 ODbL 1.0。
 

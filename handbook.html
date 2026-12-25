@@ -3,86 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0E3F46">
+<meta name="theme-color" content="#2B4650">
 <title>攻略手册 · 富国岛五日躺平（离线 / 打印版）</title>
 <style>
-
-:root { --sand:#F7F1E6; --paper:#FFFCF6; --ink:#143B3C; --soft:#526965; --teal:#0E3F46; --coral:#E36F4E; --gold:#EFB457; --line:rgba(20,59,60,.13); --serif:"Noto Serif SC","Songti SC","STZhongsong",Georgia,"Times New Roman",serif; --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif; }
+/* 手帐皮肤 · 与 index.html 的 journal.css 同源 */
+:root { --paper:#FBF6EC; --grid:rgba(66,101,113,.085); --kraft:#E9D6AE; --kraft2:#E0C995; --ink:#2B4650; --soft:#52696E; --stamp:#C24A31; --sun:#E3A93C; --hand:"Kaiti SC","STKaiti","KaiTi","DFKai-SB","TW-Kai",serif; --serif:"Noto Serif SC","Songti SC","STZhongsong",Georgia,"Times New Roman",serif; --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin:0; background: radial-gradient(1100px 600px at 8% 0, #FCF8EF 0%, var(--sand) 64%); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.75; }
-a { color:#2F6562; text-decoration:underline; text-decoration-color:rgba(47,101,98,.35); text-underline-offset:3px; }
-a:hover { color:var(--coral); }
+body { margin:0; color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.75;
+  background: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px), var(--paper);
+  background-size: 26px 26px, 26px 26px, auto; }
+a { color:#3E6B78; text-decoration:underline; text-decoration-color:rgba(62,107,120,.35); text-underline-offset:3px; }
+a:hover { color:var(--stamp); }
 code { font-family:"Consolas","SFMono",monospace; font-size:.9em; background:#F1E8D8; padding:1px 5px; border-radius:5px; }
-.topbar { position: sticky; top:0; z-index:20; background:rgba(8,38,44,.94); color:#F8F3E8; }
-.topbar-inner { width:calc(100% - 40px); max-width:1320px; margin:0 auto; height:56px; display:flex; align-items:center; gap:14px; }
-.brand { color:#F8F3E8; text-decoration:none; font-size:11px; letter-spacing:.13em; font-weight:700; white-space:nowrap; }
-.brand em { font-family:var(--serif); font-style:normal; font-size:18px; color:var(--gold-soft,#F7D791); letter-spacing:.02em; font-weight:400; margin-left:4px; }
-.toplinks { margin-left:auto; display:flex; align-items:center; gap:18px; font-size:12px; }
-.toplinks a { color:rgba(248,243,232,.76); text-decoration:none; }
-.toplinks a:hover { color:#FFF8E8; }
-.page { width:calc(100% - 40px); max-width:1320px; margin:0 auto; padding-bottom:60px; }
-.hero { padding:46px 0 28px; max-width:980px; }
-.kicker { font-size:10px; letter-spacing:.19em; color:var(--coral); font-weight:700; margin-bottom:12px; }
-h1 { font-family:var(--serif); font-size:clamp(36px, 5vw, 60px); line-height:1.16; letter-spacing:-.02em; font-weight:500; margin:0 0 13px; }
-.hero-sub { color:var(--soft); font-size:13px; margin:0 0 20px; line-height:1.8; }
+.topbar { position:sticky; top:0; z-index:20; background:rgba(251,246,236,.92); backdrop-filter:blur(9px); color:var(--ink); border-bottom:1px dashed rgba(43,70,80,.35); }
+.topbar-inner { width:calc(100% - 40px); max-width:1240px; margin:0 auto; height:54px; display:flex; align-items:center; gap:14px; }
+.brand { color:var(--ink); text-decoration:none; font-size:11px; letter-spacing:.13em; font-weight:700; white-space:nowrap; }
+.brand em { font-family:var(--hand); font-style:normal; font-size:17px; color:var(--stamp); margin-left:4px; }
+.toplinks { margin-left:auto; display:flex; align-items:center; gap:16px; font-size:12px; }
+.toplinks a { color:rgba(43,70,80,.72); text-decoration:none; }
+.toplinks a:hover { color:var(--stamp); }
+.page { width:calc(100% - 40px); max-width:1240px; margin:0 auto; padding-bottom:56px; }
+.hero { padding:40px 0 22px; max-width:980px; }
+.kicker { font-family:var(--hand); font-size:14px; letter-spacing:.1em; color:var(--stamp); font-weight:600; margin-bottom:10px; }
+h1 { font-family:var(--serif); font-size:clamp(34px, 4.6vw, 56px); line-height:1.16; letter-spacing:-.02em; font-weight:500; margin:0 0 12px; color:var(--ink); }
+.hero-sub { color:var(--soft); font-size:13px; margin:0 0 18px; line-height:1.8; }
 .hero-act { display:flex; flex-wrap:wrap; gap:9px; }
-.btn { display:inline-flex; align-items:center; gap:6px; border:0; background:var(--ink); color:#FFF7E8; border-radius:999px; padding:10px 16px; font-size:12px; font-weight:600; text-decoration:none; cursor:pointer; }
-.btn:hover { background:#1B5558; color:#FFF7E8; }
-.btn.ghost, .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line-strong,rgba(20,59,60,.25)); }
-.btn.ghost:hover { background:#FFFCF6; color:var(--ink); }
-.doc-sec { padding-top:8px; }
-.sec-title { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
-.sec-no { font-family:var(--serif); color:var(--coral); font-size:20px; }
-h2 { font-family:var(--serif); font-size:clamp(28px,3.3vw,40px); line-height:1.3; font-weight:500; margin:0; letter-spacing:-.01em; }
-.sec-rule { height:1px; background:linear-gradient(90deg,var(--gold),rgba(20,59,60,.1)); margin:14px 0 20px; }
-.intro-card { background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:18px; padding:20px 24px 12px; margin:0 0 24px; box-shadow:0 14px 36px rgba(14,63,70,.06); }
-.intro-card p { margin:0 0 11px; font-size:13.5px; line-height:1.9; color:#3F5A57; }
+.btn { display:inline-flex; align-items:center; gap:6px; border:0; background:var(--stamp); color:#FFF6E8; border-radius:12px; padding:10px 16px; font-size:12px; font-weight:700; text-decoration:none; cursor:pointer; box-shadow:3px 4px 0 rgba(43,70,80,.14); }
+.btn:hover { background:#A93E29; color:#FFF6E8; }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid rgba(43,70,80,.4); box-shadow:none; }
+.btn.ghost:hover { background:#FFF; color:var(--ink); }
+.intro-card { background:var(--kraft); border:1px solid rgba(43,70,80,.28); border-radius:14px; padding:18px 22px 10px; margin:0 0 22px; box-shadow:4px 5px 0 rgba(43,70,80,.09); position:relative; }
+.intro-card::before { content:""; position:absolute; top:-11px; left:50%; width:96px; height:22px; transform:translateX(-50%) rotate(-2deg); background:rgba(227,169,60,.34); box-shadow:0 1px 2px rgba(43,70,80,.14); }
+.intro-card p { margin:0 0 10px; font-size:13px; line-height:1.85; color:rgba(43,70,80,.88); }
 .intro-card strong { color:var(--ink); }
-.intro-card a {  }
-h3 { font-family:var(--serif); font-size:26px; line-height:1.35; font-weight:500; color:var(--ink); margin:32px 0 10px; }
-p { margin:0 0 15px; color:#3F5A57; font-size:13.5px; line-height:1.85; }
-hr { border:0; border-top:1px solid var(--line); margin:30px 0; }
-.doc-list { margin:9px 0 23px; padding-left:20px; display:grid; gap:7px; }
-.doc-list li { font-size:13px; line-height:1.8; color:#3F5A57; padding-left:2px; }
-.doc-list li::marker { color:var(--coral); }
-.doc-list strong { color:var(--ink); }
-.table-wrap { background:var(--paper); border:1px solid var(--line); border-radius:18px; overflow-x:auto; margin:8px 0 20px; box-shadow:0 14px 34px rgba(14,63,70,.055); }
-.poi-wrap { max-width:100%; }
+h2 { font-family:var(--serif); font-size:clamp(26px,3vw,38px); line-height:1.3; font-weight:500; margin:0; color:var(--ink); }
+h3 { font-family:var(--hand); font-size:23px; line-height:1.4; font-weight:700; color:var(--ink); margin:26px 0 10px; }
+h4 { font-size:14px; }
+p { margin:0 0 14px; color:var(--soft); font-size:13.2px; line-height:1.85; }
+strong { color:var(--ink); }
+.doc-sec { padding-top:6px; margin-bottom:34px; }
+.sec-no { font-family:var(--hand); color:var(--stamp); font-size:18px; margin-right:10px; }
+.sec-title { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.sec-rule { height:0; border-top:1px dashed rgba(43,70,80,.4); margin:12px 0 18px; }
+.doc-list { margin:6px 0 18px; padding-left:20px; display:grid; gap:6px; }
+.doc-list li { font-size:12.6px; line-height:1.8; color:var(--soft); }
+.doc-list li::marker { color:var(--stamp); }
+.table-wrap { background:#FFFDF6; border:1px solid rgba(43,70,80,.28); border-radius:12px; overflow-x:auto; margin:8px 0 18px; box-shadow:4px 5px 0 rgba(43,70,80,.07); }
 table { border-collapse:collapse; width:100%; border-spacing:0; text-align:left; }
-table.poi { min-width:1260px; }
-table.days { min-width:820px; }
-th { background:var(--teal); color:#FFF5E2; font-size:11px; letter-spacing:.04em; line-height:1.55; font-weight:600; text-align:left; padding:12px 11px; vertical-align:middle; white-space:nowrap; border-right:1px solid rgba(255,255,255,.07); }
+table.poi { min-width:1240px; }
+table.days { min-width:800px; }
+th { background:var(--ink); color:#FBF6EC; font-size:11px; letter-spacing:.04em; line-height:1.55; font-weight:600; text-align:left; padding:11px 11px; vertical-align:middle; white-space:nowrap; border-right:1px solid rgba(251,246,236,.12); }
 th:last-child, td:last-child { border-right:0; }
-td { vertical-align:top; padding:11px 11px; border-bottom:1px solid var(--line); border-right:1px solid rgba(20,59,60,.055); font-size:11.5px; line-height:1.74; color:#4B6260; }
-tbody tr:nth-child(even) td { background:#FCF7EE; }
-tbody tr:hover td { background:#FAF2E2; }
+td { vertical-align:top; padding:10px 11px; border-bottom:1px dashed rgba(43,70,80,.22); border-right:1px solid rgba(43,70,80,.07); font-size:11.3px; line-height:1.72; color:var(--soft); }
+tbody tr:nth-child(even) td { background:rgba(233,214,174,.16); }
 td.first { color:var(--ink); font-weight:600; min-width:140px; }
 table.days td.first { white-space:nowrap; min-width:88px; }
 td a { font-size:11px; }
-td strong { color:var(--ink); font-weight:700; }
-.doc-sec { margin-bottom:38px; }
-.foot { border-top:1px solid var(--line); padding-top:18px; margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; color:#6A7C77; font-size:11.5px; }
+td strong { color:var(--ink); }
+.foot { border-top:1px dashed rgba(43,70,80,.35); padding-top:16px; margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; color:var(--soft); font-size:11.5px; }
 .foot a { color:var(--ink); font-weight:600; }
 @media (max-width:760px) {
   .page { width:calc(100% - 24px); }
   .topbar-inner { width:calc(100% - 24px); }
   .toplinks { gap:11px; font-size:10.5px; }
   .toplinks a.hide-mob { display:none; }
-  .hero { padding-top:30px; }
-  .intr-card, .intro-card { padding:17px 15px 5px; }
-  .intro-card p, p, .doc-list li { font-size:12.7px; }
-  h3 { font-size:22px; margin-top:25px; }
-  td { font-size:11px; padding:9px 9px; }
-  th { font-size:10.5px; padding:10px 9px; }
-  .table-wrap { border-radius:14px; }
+  .intro-card { padding:15px 15px 6px; }
+  .intro-card p, p, .doc-list li { font-size:12.4px; }
+  h3 { font-size:20px; margin-top:22px; }
+  td { font-size:10.8px; padding:8px 9px; }
+  th { font-size:10.3px; padding:9px 9px; }
 }
 @media print {
   @page { size:A4 landscape; margin:10mm; }
   body { background:#FFFFFF !important; font-size:11px; }
   .topbar, .hero-act, .foot { display:none !important; }
   .page { width:100%; max-width:none; padding:0; }
-  .hero { padding:0 0 12px; }
+  .hero { padding:0 0 10px; }
   .intro-card, .table-wrap { box-shadow:none; }
   .table-wrap { overflow:visible !important; border-radius:8px; }
   table.poi, table.days { min-width:0 !important; }
@@ -95,9 +92,9 @@ td strong { color:var(--ink); font-weight:700; }
 </style>
 </head>
 <body>
-<nav class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">PHÚ QUỐC <em>五日躺平</em></a><div class="toplinks"><a class="hide-mob" href="#pois">完整 POI 总表</a><a href="#itinerary">按天行程</a><a href="index.html">交互地图 →</a></div></div></nav>
+<nav class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">PHÚ QUỐC <em>五日躺平手帐</em></a><div class="toplinks"><a class="hide-mob" href="#pois">完整 POI 总表</a><a href="#itinerary">按天行程</a><a href="index.html">交互地图 →</a></div></div></nav>
 <main class="page">
-<header class="hero"><div class="kicker">PHÚ QUỐC · 2027 旱季 · 离线 / 打印版 · v2 加入 Safari</div><h1>富国岛 5 天 4 晚 · 躺平攻略手册</h1><p class="hero-sub">配套交互地图 <a href="index.html">index.html</a> · 航路/位置/价格/预约/注意事项全在这一页 · 查核日 2026-12-25（全点坐标与 Safari 票务复核）</p><div class="hero-act"><a class="btn" href="index.html">← 回到交互地图</a><button class="btn ghost" type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
+<header class="hero"><div class="kicker">PHÚ QUỐC · 2027 旱季 · 离线 / 打印版 · 手帐皮肤</div><h1>富国岛 5 天 4 晚 · 躺平手帐手册</h1><p class="hero-sub">配套交互地图 <a href="index.html">index.html</a> · 航路/位置/价格/预约/注意事项全在这一页 · 查核日 2026-12-25（全点坐标与 Safari 票务复核）</p><div class="hero-act"><a class="btn" href="index.html">← 回到交互地图</a><button class="btn ghost" type="button" onclick="window.print()">打印 / 存为 PDF</button></div></header>
 <div class="intro-card">
 <p>配套交互地图：<code>index.html</code>（同文件夹）。本手册可离线、复制或打印；点开 HTML 能看到真实经纬度地图、五条路线（含岛北 Safari）、每月日落与实时预算切换。</p>
 <p><strong>已确认</strong>：4 位成人、两对情侣；5 天 4 晚；4 晚全部住 <strong>Famiana Resort &amp; Spa Phu Quoc（法米亚纳度假村，Cua Lap 西岸）</strong>；2027 年 1–4 月旱季；岛上人均预算 <strong>4,000–7,000 元</strong>（不含机票与房费）。必选体验保留：酒店沙滩/泳池躺平、夜市+海鲜、日落+咖啡+拍照、泥浆浴/SPA；<strong>本次按你们的新要求加入动物园——Vinpearl Safari 富国岛野生动物园，排在 D3 上午</strong>（全行程唯一一次早起）。缆车+香岛、跳岛浮潜、夜间 Safari、VinWonders/Grand World 仍不排主线，只作备选/自选加项。</p>
@@ -106,8 +103,8 @@ td strong { color:var(--ink); font-weight:700; }
 <p><strong>证据限制</strong>：小红书/抖音/微博/B 站检索返回的是「搜索结果摘要」，其中多为第三方博客/OTA/门户（非平台正文），未抓取任何平台帖文；因此「小红书出现频率」列统一按「未见平台正文证据」口径写，绝不伪造平台热度。Safari 的中文证据来自可访问的官方页、OTA 票页与旅行博客摘要，逐点给出来源。</p>
 <p><strong>为什么还有三个大项没排</strong>：缆车+香岛、跳岛浮潜、夜间 Safari（独立晚场另购票，官方园页：周一/五/六/日 19:40–21:30）都会吃掉大半天并要求早起/暴晒，与「躺平」冲突。看完 Safari 若还有体力，隔壁 <strong>VinWonders 游乐园（门票约 925k–1,050k ₫，各源冲突需复核）与 Grand World</strong> 只作自选加项——留半天/第二张票自己去，不替你排。</p>
 </div>
-<section class="doc-sec" id="pois"><div class="sec-title"><span class="sec-no">01</span><h2>1）完整 POI 总表</h2></div><div class="sec-rule"></div>
-<div class="table-wrap poi-wrap" tabindex="0" aria-label="完整 POI 总表，可横向滚动"><table class="poi"><thead><tr><th>名称</th><th>类型</th><th>风格/主题定位</th><th>区域</th><th>推荐理由</th><th>主题证据/来源平台</th><th>小红书出现频率/推荐度</th><th>TopK/排序</th><th>建议停留时间</th><th>注意事项</th><th>来源帖子链接</th></tr></thead><tbody>
+<section class="doc-sec" id="pois"><div class="sec-title"><span class="sec-no">贴纸 01</span><h2>1）完整 POI 总表</h2></div><div class="sec-rule"></div>
+<div class="table-wrap" tabindex="0" aria-label="完整 POI 总表，可横向滚动"><table class="poi"><thead><tr><th>名称</th><th>类型</th><th>风格/主题定位</th><th>区域</th><th>推荐理由</th><th>主题证据/来源平台</th><th>小红书出现频率/推荐度</th><th>TopK/排序</th><th>建议停留时间</th><th>注意事项</th><th>来源帖子链接</th></tr></thead><tbody>
 <tr><td class="first"><strong>Famiana Resort &amp; Spa Phu Quoc</strong>（法米亚纳度假村）</td><td>酒店 / 大本营</td><td>4 晚躺平锚点 / 西岸沙滩</td><td>Cua Lap 西岸（10.1843, 103.9676）</td><td>官网地址与 OSM 一致（建筑面中心 10.1844411, 103.9680546 在其东约 50 m），官网称距 PQC 机场 6 km；两座泳池 07:00–21:00、海滩、Fitness、射箭、皮克球、SUP、Cooking Class、海滩酒吧；4 晚不搬行李，4 个外出段都从它出发。</td><td>官网 <a href="https://famianaresort.com/contact" target="_blank" rel="noopener">Contact</a>、<a href="https://famianaresort.com/terms-conditions" target="_blank" rel="noopener">Terms</a>、<a href="https://famianaresort.com/leisure-activities" target="_blank" rel="noopener">Leisure Activities</a>；OSM 节点 13643681460（2026-12-25 Overpass 复核）</td><td>未见平台正文证据（检索桶为第三方博客摘要）</td><td>全程唯一住宿锚点 · Top1</td><td>4 晚；每天至少留半天在村内</td><td>入住 15:00 起（2027-01-01 生效；早入视房态）；退房 12:00；晚退 13:00–16:00 收日房价 30%、16:00–18:00 50%、18:00 后 100%；机场接送至少提前 24h 联系，官网列服务但未写免费；房费是否含早以订单为准。</td><td><a href="https://famianaresort.com/" target="_blank" rel="noopener">官网</a> · <a href="https://www.openstreetmap.org/node/13643681460" target="_blank" rel="noopener">OSM 节点</a></td></tr>
 <tr><td class="first"><strong>富国岛国际机场 PQC</strong>（Phu Quoc International Airport）</td><td>机场 / 交通</td><td>抵达与返程口 / 7 座车接驳</td><td>岛东南（10.1727, 103.9922，机场面位中心）</td><td>官网称酒店距机场 6 km、地图直线约 3 km；车程约 10–15 分钟。D1 抵达即回酒店，D5 起飞前 2.5–3 小时出发。</td><td>OSM 机场面位（2026-12-25 复核）；<a href="https://famianaresort.com/about-famiana-resort-spa" target="_blank" rel="noopener">Famiana 官网</a></td><td>未见平台正文证据（检索桶为第三方博客摘要）</td><td>接机/送机 Top1 · 唯一机场</td><td>抵达/离开各留 20–40 分钟（行李、装车）</td><td>坐标是机场用地中心、只作接送示意（非航站楼门口），实际到发口以登机牌/司机联系为准；4 位成人+行李 <strong>用 7 座车或两辆车</strong>；提前 24h 向酒店确认；4 月后如启用新航站楼以航司出票为准。预算往返分摊 100,000–200,000 ₫/人。</td><td><a href="https://nominatim.openstreetmap.org/?q=Phu+Quoc+International+Airport" target="_blank" rel="noopener">OSM</a> · <a href="https://famianaresort.com/about-famiana-resort-spa" target="_blank" rel="noopener">官网</a></td></tr>
 <tr><td class="first"><strong>Vinpearl Safari Phu Quoc</strong>（富国岛珍珠野生动物园）★本次新增</td><td>动物园 / 半野生保育公园</td><td>亲子/情侣都合拍的半日主机锚点 / 全行程唯一早起</td><td>Bãi Dài, Gành Dầu, Đường tỉnh 974（岛北；<strong>主入口 10.3371, 103.8912</strong>＝OSM entrance=main 节点 13691987702，旁为停车面；园区面中心 10.3399, 103.8958）</td><td>越南首个半野生保育公园，约 380 公顷、200 余种 / 4,000 只动物；步行 Open Zoo + 乘 Safari Bus 穿半野生区（狮/虎/长颈鹿/犀牛，「人关笼里、兽在外面」）；官方园页 09:00–16:00 每日。</td><td>官方园页 <a href="https://vinwonders.com/en/vinpearl-safari-phu-quoc" target="_blank" rel="noopener">VinWonders</a>、官方价目页 <a href="https://vinwonders.com/vi/vinpearl-safari-phu-quoc-gia-ve-va-quy-dinh" target="_blank" rel="noopener">950k/710k</a>、官方订票文章 <a href="https://vinpearl.com/en/vinpearl-safari-phu-quoc-ticket-all-usefull-information" target="_blank" rel="noopener">2025-10-30</a>、<a href="https://www.klook.com/activity/11990-vinpearl-safari-phu-quoc-ticket/" target="_blank" rel="noopener">Klook 票页</a>、<a href="https://radissonbluresortphuquoc.com/vinpearl-safari-phu-quoc" target="_blank" rel="noopener">Radisson 指南</a>、<a href="https://amazingphuquoc.com/destinations/bai-dai-ganh-dau" target="_blank" rel="noopener">amazingphuquoc 票价汇总</a>、OSM 节点/面（Overpass 2026-12-25）</td><td>未见小红书正文；中文旅行博客/OTA 高频（搜索摘要：<a href="https://bring-you.info/zh-hans/vinpearl-safari" target="_blank" rel="noopener">bring-you</a>、<a href="https://phu-quoc-travel.com/vinpearl-safari-phu-quoc-guide" target="_blank" rel="noopener">phu-quoc-travel</a> 等）</td><td>D3 主锚点 · 动物园半日 Top1</td><td>园内约 3.5 小时（09:00–12:30）+ 往返约 1.5 小时</td><td><strong>票价冲突大、需出票前复核</strong>：官方价目页成人（≥140cm）950,000 ₫、100–&lt;140cm 与 ≥60 岁 710,000 ₫、&lt;100cm 免费（官方文章）；2026 年初闸口价 850k、OTA 约 $34–37；<strong>部分 OTA 分「纯入场票（约 $34）/含游园车票（约 $37）」两档</strong>，Klook 又写基础票含 Safari Bus——以订票页当日为准。时刻：动物表演 10:00–10:30 / 14:00–14:30；Zulu 舞 09:20/11:20/15:30；Safari Bus 约 09:30–15:20；<strong>最后入园两说：官方文章 14:00 / 园区联系页与 OTA 15:00</strong>。强晒+步行多：舒适鞋、帽、防晒、水、驱蚊；不自行喂食（喂象/喂长颈鹿等另收费）、不闪光灯拍动物；&lt;140cm 且 &lt;14 岁需成人陪同、长者票带证件。Famiana→园约 26–30 km / 40–50 分钟专车。</td><td><a href="https://vinwonders.com/en/vinpearl-safari-phu-quoc" target="_blank" rel="noopener">官方园页</a> · <a href="https://vinwonders.com/vi/vinpearl-safari-phu-quoc-gia-ve-va-quy-dinh" target="_blank" rel="noopener">官方价目页</a> · <a href="https://vinpearl.com/en/vinpearl-safari-phu-quoc-ticket-all-usefull-information" target="_blank" rel="noopener">官方订票文章</a> · <a href="https://www.klook.com/activity/11990-vinpearl-safari-phu-quoc-ticket/" target="_blank" rel="noopener">Klook</a> · <a href="https://www.openstreetmap.org/node/13691987702" target="_blank" rel="noopener">OSM 主入口</a> · <a href="https://static.vinwonders.com/production/Map-Safari-_English.pdf" target="_blank" rel="noopener">官方地图 PDF</a></td></tr>
@@ -123,39 +120,39 @@ td strong { color:var(--ink); font-weight:700; }
 <p><strong>核心预算对照（每人，不含机票与房费）</strong>：核心舒适版约 6,100,000–8,900,000 ₫ ≈ <strong>¥1,694–2,472</strong>（已含 Safari 门票 800–950k 与半日专车分摊 300–450k）；4 人合计约 <strong>¥6,778–9,889</strong>。把 5 项可选升级全勾（第二场按摩、龙虾拼盘分享、酒水升级、Day 2/4 傍晚专车、购物 0.8–1.5M），约 <strong>¥2,386–3,639/人</strong>，仍低于 4,000 下限。预算是上限，不用为了花完硬加项目。</p>
 <p><strong>轻量备选（有证据、不排主线）</strong>：① <strong>Bún Quậy Kiến Xây / Thanh Hùng（现捞小卷拌粉）</strong>——越南国家旅游门户 <a href="https://vietnam.travel/things-to-do/phu-quoc-signature-noodle-bun-quay/" target="_blank" rel="noopener">vietnam.travel</a> 与本地指南收录，28 Bạch Đằng / 77 Đường 30 Tháng 4 等多分店（导航搜店名），一碗约 40–100k ₫，适合 D3 不想吃蟹时的替换午餐；② <strong>Dương Đông 日间街区</strong>——夜市区域白天是普通街区+咖啡馆，若 D2 上午想出门可去 Dinh Cau 一带散步（免费），不用专程。</p>
 </section>
-<section class="doc-sec" id="itinerary"><div class="sec-title"><span class="sec-no">02</span><h2>2）按天行程</h2></div><div class="sec-rule"></div>
-<div class="intro-card sec-note"><p>原则：<strong>每天最多一个外出半天段（D4 拆成上午+傍晚两个短段、中间整段回酒店休息）；只有 D3 一次早起；午后热时回酒店。</strong> 具体时刻随时班、天气和当日心情平移。日落约 1 月 18:02、2 月 18:14、3 月 18:16、4 月 18:16；天气月均：1 月 31/23°C、28 mm、5 雨日；2 月 31/24°C、27 mm、4 雨日；3 月 32/25°C、61 mm、7 雨日；4 月 33/26°C、148 mm、12 雨日。</p></div>
+<section class="doc-sec" id="itinerary"><div class="sec-title"><span class="sec-no">贴纸 02</span><h2>2）按天行程</h2></div><div class="sec-rule"></div>
+<div class="intro-card"><p>原则：<strong>每天最多一个外出半天段（D4 拆成上午+傍晚两个短段、中间整段回酒店休息）；只有 D3 一次早起；午后热时回酒店。</strong> 具体时刻随时班、天气和当日心情平移。日落约 1 月 18:02、2 月 18:14、3 月 18:16、4 月 18:16；天气月均：1 月 31/23°C、28 mm、5 雨日；2 月 31/24°C、27 mm、4 雨日；3 月 32/25°C、61 mm、7 雨日；4 月 33/26°C、148 mm、12 雨日。</p></div>
 <h3 id="day1">Day 1：抵达 · 把自己交给海风</h3><div class="table-wrap" tabindex="0" aria-label="Day 1：抵达 · 把自己交给海风 行程表，可横向滚动"><table class="days"><thead><tr><th>时段</th><th>安排</th><th>建议停留时间</th><th>移动顺序/交通</th><th>备注</th></tr></thead><tbody>
 <tr><td class="first">上午/抵达前</td><td>国内飞往 PQC；随身包放护照、订单、薄外套与泳衣</td><td>按航班</td><td>出发地 → PQC</td><td>不排转机日行程；若经越南大陆转机，提前确认签证。</td></tr>
 <tr><td class="first">抵达后</td><td>过海关取行李 → 7 座预约车 → 法米亚纳；15:00 起入住；早到先寄存行李</td><td>车程 10–15 分钟；入住 20–40 分钟</td><td>PQC →（约 6 km）Famiana</td><td>酒店接送提前 24h 确认；4 成人+行李用 7 座或两辆 4 座。</td></tr>
 <tr><td class="first">午后</td><td>换泳衣：泳池或 Cua Lap 沙滩；不设打卡任务</td><td>约 1.5–2 小时</td><td>步行 · 酒店内</td><td>泳池 07:00–21:00；早班机可延长，晚班机直接跳过。</td></tr>
 <tr><td class="first">傍晚</td><td>西岸沙滩日落；16:00–18:00 海滩酒吧 Happy Hour（鸡尾酒买一送一）</td><td>约 1–1.5 小时</td><td>步行 · 酒店沙滩</td><td>日落约按当月；4 月更热/阵雨多，带薄雨衣。</td></tr>
-<tr><td class="first">晚餐/晚上</td><td>酒店内晚餐；海滩散步或直接睡</td><td>约 1.5–2 小时</td><td>步行 · 酒店内</td><td>第一天不排队、不叫车；早睡给后天早起留底。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「抵达—入住—泳池—酒店日落—酒店晚餐」；替换线「晚班机：入住后直接酒店晚餐、泡脚」。</li><li>早餐/早午餐：机上/机场；到店后视房态与酒店安排。</li><li>午餐：酒店内轻食或机上；不排远门。</li><li>咖啡/甜品：酒店海滩酒吧 Happy Hour；酒店餐厅甜品；夜市/Chuồn Chuồn 留到 D2。</li><li>购物/逛店：酒店小卖店；本日不排夜市购物。</li><li>活动/体验：泳池、沙滩散步、酒店 Fitness/射箭/皮克球（体力和天气允许）。</li><li>演出/展览：本日无（躺平日）；不硬加。</li><li>场景/拍照：Cua Lap 酒店沙滩西岸日落、泳池与椰影。</li><li>晚餐/夜宵：Top1 酒店餐厅；Top2 客房送餐（视酒店服务）；Top3 邻近轻食（需打车，不推荐第一晚）。</li></ul><p><strong>TopK 备选：</strong></p>
+<tr><td class="first">晚餐/晚上</td><td>酒店内晚餐；海滩散步或直接睡</td><td>约 1.5–2 小时</td><td>步行 · 酒店内</td><td>第一天不排队、不叫车；早睡给后天早起留底。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「抵达—入住—泳池—酒店日落—酒店晚餐」；替换线「晚班机：入住后直接酒店晚餐、泡脚」。</li><li>早餐/早午餐：机上/机场；到店后视房态与酒店安排。</li><li>午餐：酒店内轻食或机上；不排远门。</li><li>咖啡/甜品：酒店海滩酒吧 Happy Hour；酒店餐厅甜品；夜市/Chuồn Chuồn 留到 D2。</li><li>购物/逛店：酒店小卖店；本日不排夜市购物。</li><li>活动/体验：泳池、沙滩散步、酒店 Fitness/射箭/皮克球（体力和天气允许）。</li><li>演出/展览：本日无（躺平日）；不硬加。</li><li>场景/拍照：Cua Lap 酒店沙滩西岸日落、泳池与椰影。</li><li>晚餐/夜宵：Top1 酒店餐厅；Top2 客房送餐（视酒店服务）；Top3 邻近轻食（需打车，不推荐第一晚）。</li></ul>
 <h3 id="day2">Day 2：山上日落 × 夜市烟火</h3><div class="table-wrap" tabindex="0" aria-label="Day 2：山上日落 × 夜市烟火 行程表，可横向滚动"><table class="days"><thead><tr><th>时段</th><th>安排</th><th>建议停留时间</th><th>移动顺序/交通</th><th>备注</th></tr></thead><tbody>
 <tr><td class="first">上午</td><td>自然醒：酒店早餐、泳池/沙滩/健身任选；午餐吃轻一点</td><td>3–4 小时，自由分段</td><td>步行 · 酒店内</td><td>不设闹钟；给晚上海鲜留胃；想出门可去 Dinh Cau 一带散步（免费）。</td></tr>
 <tr><td class="first">午餐</td><td>酒店轻食；不排大餐</td><td>约 45 分钟</td><td>酒店内</td><td>想省时间可提前到 Chuồn Chuồn 附近，但不建议为赶路。</td></tr>
 <tr><td class="first">下午</td><td>15:45 回房冲凉；16:35 出门 → 16:45–18:10 Chuồn Chuồn 日落咖啡/鸡尾酒/拍照</td><td>约 1.5 小时</td><td>酒店 →（3.2–4 km / 8–12 分钟）Chuồn Chuồn</td><td>咖啡 70–110k ₫，鸡尾酒 180–200k ₫；订 16:45 前后日落台（0297 3608 883）；日落按当月。</td></tr>
 <tr><td class="first">傍晚/晚餐</td><td>18:15 车 4–6 分钟下山 → 18:30–20:15 富国岛夜市：烤扇贝、烤海胆、烤鱿鱼/鲱鱼沙拉，果汁/冰品</td><td>约 1 小时 45 分钟</td><td>Chuồn Chuồn →（约 1 km）夜市新点（Vo Thi Sau / Nguyen Trai）</td><td>先绕一圈看价；问每公斤价＋做法/加工费、看秤；多数摊现金；人均 350–600k ₫；22:00 后不加项目。</td></tr>
-<tr><td class="first">晚上</td><td>20:15 叫车回酒店；20:30 到；泡脚早睡</td><td>车程 10–15 分钟</td><td>夜市 →（约 3.6 km 直线）Famiana</td><td>回程车提前 10 分钟叫；<strong>明早是全行程唯一早起，今晚早睡</strong>。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「Chuồn Chuồn 日落 → 夜市海鲜」；Plan B「17:00 Dinh Cau 免费日落 → 步行 5 分钟入夜市」；雨天线「酒店 SPA/晚餐 + 改天夜市」。</li><li>咖啡/甜品：Top1 Chuồn Chuồn（山上露台）；Top2 酒店海滩酒吧（Happy Hour 16–18）；Top3 夜市果汁/卷冰淇淋/椰糖甜品。</li><li>活动/体验：Top1 夜市逛摊与讲价（烟火气）；Top2 酒店泳池；低体力选项：只到 Chuồn Chuồn 坐一晚，晚餐回酒店。</li><li>演出/展览：本日无固定演出；Chuồn Chuồn 周末可能有音乐（以现场为准），不保证。</li><li>场景/拍照：Top1 Chuồn Chuồn 山上露台夕照；Top2 Dinh Cau 礁石与寺影（Plan B）；Top3 夜市灯牌与烤摊烟火。</li><li>晚餐/夜宵：Top1 夜市海鲜；Top2 Chuồn Chuồn 日落简餐（不走第二场）；Top3 酒店晚餐（极简版）；夜宵：烤串/水果/卷冰淇淋。</li><li>早午餐：酒店早餐；午餐轻食。夜市手信：小纪念品可，珍珠/鱼露谨慎。</li></ul><p><strong>TopK 备选：</strong></p>
+<tr><td class="first">晚上</td><td>20:15 叫车回酒店；20:30 到；泡脚早睡</td><td>车程 10–15 分钟</td><td>夜市 →（约 3.6 km 直线）Famiana</td><td>回程车提前 10 分钟叫；<strong>明早是全行程唯一早起，今晚早睡</strong>。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「Chuồn Chuồn 日落 → 夜市海鲜」；Plan B「17:00 Dinh Cau 免费日落 → 步行 5 分钟入夜市」；雨天线「酒店 SPA/晚餐 + 改天夜市」。</li><li>咖啡/甜品：Top1 Chuồn Chuồn（山上露台）；Top2 酒店海滩酒吧（Happy Hour 16–18）；Top3 夜市果汁/卷冰淇淋/椰糖甜品。</li><li>活动/体验：Top1 夜市逛摊与讲价（烟火气）；Top2 酒店泳池；低体力选项：只到 Chuồn Chuồn 坐一晚，晚餐回酒店。</li><li>演出/展览：本日无固定演出；Chuồn Chuồn 周末可能有音乐（以现场为准），不保证。</li><li>场景/拍照：Top1 Chuồn Chuồn 山上露台夕照；Top2 Dinh Cau 礁石与寺影（Plan B）；Top3 夜市灯牌与烤摊烟火。</li><li>晚餐/夜宵：Top1 夜市海鲜；Top2 Chuồn Chuồn 日落简餐（不走第二场）；Top3 酒店晚餐（极简版）；夜宵：烤串/水果/卷冰淇淋。</li><li>早午餐：酒店早餐；午餐轻食。夜市手信：小纪念品可，珍珠/鱼露谨慎。</li></ul>
 <h3 id="day3">Day 3：Vinpearl Safari 动物园 × 蟹宴（唯一早起日）</h3><div class="table-wrap" tabindex="0" aria-label="Day 3：Vinpearl Safari 动物园 × 蟹宴（唯一早起日） 行程表，可横向滚动"><table class="days"><thead><tr><th>时段</th><th>安排</th><th>建议停留时间</th><th>移动顺序/交通</th><th>备注</th></tr></thead><tbody>
 <tr><td class="first">上午</td><td>07:00–07:50 早餐 + 收拾（帽子/防晒/水/舒适鞋，电子票截图）；08:00 出发</td><td>出发前约 50 分钟</td><td>酒店内 → 7 座专车</td><td>全行程唯一一次定闹钟：动物上午活跃、暴晒较轻；专车谈好含等待总价（约 1.2–1.8M ₫/车）。</td></tr>
 <tr><td class="first">车程</td><td>专车北上 Bãi Dài，08:55 前到主入口（10.3371, 103.8912）落客</td><td>约 40–50 分钟</td><td>Famiana →（约 26–30 km，ĐT974）Vinpearl Safari 主入口</td><td>跟司机说好行程：先 Safari、12:15 左右离园去 Crab House、再回酒店。</td></tr>
 <tr><td class="first">上午–中午</td><td>09:00 前入园：09:00–09:55 步行 Open Zoo（火烈鸟湖/鸟园/犀牛）→ 10:00–10:30 动物表演 → 10:40 Safari Bus 半野生区 → 11:45 长颈鹿餐厅露台收尾</td><td>园内约 3.5 小时</td><td>步行 + Safari Bus（约 09:30–15:20 循环）</td><td>官方时刻 09:00–16:00；表演/游园车因天气调整，入园先拍当日时刻牌；喂食项目另收费、不自行喂食；不闪光灯拍动物；Zulu 舞 11:20 场赶上就看、赶不上不强求。</td></tr>
 <tr><td class="first">午餐</td><td>12:15–12:30 离园 → 13:15 Crab House 蟹宴晚午餐（26 Nguyễn Trãi）</td><td>车程 35–45 分钟；用餐 1 小时 15 分钟</td><td>Safari →（约 21–25 km）Crab House</td><td>12:15–12:30 上车南下；先确认蟹每公斤价与加工费；人均 300–600k ₫；室内冷气座慢慢吃。</td></tr>
 <tr><td class="first">下午</td><td>14:45 回酒店；15:30 起泳池/午睡</td><td>约 2–3 小时</td><td>Crab House →（12–15 分钟）Famiana</td><td>下午不再外出；今天的强度到此为止，把躺平还给自己。</td></tr>
-<tr><td class="first">晚餐/晚上</td><td>酒店内晚餐；海滩散步或直接睡</td><td>约 1.5 小时</td><td>步行 · 酒店内</td><td>不加项目；若意犹未尽，第二天傍晚还有 On the Rock。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「08:00 出发 → Safari 半日 → 蟹宴 → 回酒店」；替换线「不想早起：Safari 门票改挂到另一天上午或放弃，把蟹宴改到酒店轻食+泳池日」；加项线「看完 Safari 还有体力：自选加票去隔壁 VinWonders（门票约 925k–1,050k ₫，各源冲突需复核）或 Grand World 半天——默认不排」。</li><li>早餐：酒店早餐 07:00 开场，别吃撑（套餐日另有轻食）；车上备小零食。</li><li>午餐：Top1 Crab House 蟹宴（主线）；Top2 Bún Quậy Kiến Xây / Thanh Hùng（现捞拌粉 40–100k ₫，多分店，导航搜店名）；Top3 酒店轻食。</li><li>咖啡/甜品：园内 Giraffe Restaurant 露台（10:30–15:30）；回酒店后海滩酒吧。</li><li>活动/体验：Top1 Safari Bus 半野生区；Top2 动物表演；Top3 步行 Open Zoo + 长颈鹿露台；付费喂食（喂象/喂长颈鹿）按兴趣自选、另收费，不承诺。</li><li>场景/拍照：Top1 Safari Bus 车窗外的长颈鹿/犀牛；Top2 火烈鸟湖；Top3 主入口大象雕塑与园区地图牌。</li><li>晚餐/夜宵：酒店餐厅；夜宵水果即可——明天傍晚还有海景晚餐。</li><li>雨天预案：阵雨时动物表演可能调整，按当日时刻牌改顺序；大雨就压缩园内时间、提前去蟹宴。</li></ul><p><strong>TopK 备选：</strong></p>
+<tr><td class="first">晚餐/晚上</td><td>酒店内晚餐；海滩散步或直接睡</td><td>约 1.5 小时</td><td>步行 · 酒店内</td><td>不加项目；若意犹未尽，第二天傍晚还有 On the Rock。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「08:00 出发 → Safari 半日 → 蟹宴 → 回酒店」；替换线「不想早起：Safari 门票改挂到另一天上午或放弃，把蟹宴改到酒店轻食+泳池日」；加项线「看完 Safari 还有体力：自选加票去隔壁 VinWonders（门票约 925k–1,050k ₫，各源冲突需复核）或 Grand World 半天——默认不排」。</li><li>早餐：酒店早餐 07:00 开场，别吃撑（套餐日另有轻食）；车上备小零食。</li><li>午餐：Top1 Crab House 蟹宴（主线）；Top2 Bún Quậy Kiến Xây / Thanh Hùng（现捞拌粉 40–100k ₫，多分店，导航搜店名）；Top3 酒店轻食。</li><li>咖啡/甜品：园内 Giraffe Restaurant 露台（10:30–15:30）；回酒店后海滩酒吧。</li><li>活动/体验：Top1 Safari Bus 半野生区；Top2 动物表演；Top3 步行 Open Zoo + 长颈鹿露台；付费喂食（喂象/喂长颈鹿）按兴趣自选、另收费，不承诺。</li><li>场景/拍照：Top1 Safari Bus 车窗外的长颈鹿/犀牛；Top2 火烈鸟湖；Top3 主入口大象雕塑与园区地图牌。</li><li>晚餐/夜宵：酒店餐厅；夜宵水果即可——明天傍晚还有海景晚餐。</li><li>雨天预案：阵雨时动物表演可能调整，按当日时刻牌改顺序；大雨就压缩园内时间、提前去蟹宴。</li></ul>
 <h3 id="day4">Day 4：泥浆按摩 × 第一排日落晚餐</h3><div class="table-wrap" tabindex="0" aria-label="Day 4：泥浆按摩 × 第一排日落晚餐 行程表，可横向滚动"><table class="days"><thead><tr><th>时段</th><th>安排</th><th>建议停留时间</th><th>移动顺序/交通</th><th>备注</th></tr></thead><tbody>
 <tr><td class="first">上午</td><td>07:00–09:45 早餐 + 泳池醒身；09:45 回房换泳衣、带干衣/发圈；10:00 步行去 Versailles</td><td>早餐/泳池约 2.5 小时；步行 4–5 分钟</td><td>酒店 → 步行约 300 m → Versailles</td><td>10:15 入场；<strong>提前 1–3 天预约并确认总价/内容/税</strong>；迟到&gt;15 分钟有取消费风险；导航 Versailles，不搜旧 Galina。</td></tr>
 <tr><td class="first">午间</td><td>10:15–12:45 泥浆 40 分钟 + 60 分钟按摩 + 轻食；13:00 回酒店</td><td>水疗约 2.5 小时</td><td>Versailles → 步行回酒店</td><td>泥浆池温热滑、有隔断非完全私密；自带泳衣；基础泥浆折后约 660k ₫；主线含 60 分钟按摩+轻食约 1.65–1.85M ₫。</td></tr>
 <tr><td class="first">下午</td><td>13:00–15:30 轻午餐/午睡/泳池；15:45 冲凉换装</td><td>约 2.5–3 小时</td><td>酒店内</td><td>两段之间的整块留白是 D4 不累的关键；16:00 才第二次出门。</td></tr>
 <tr><td class="first">傍晚/晚餐</td><td>16:00 专车出发 → 16:45 到 Mango Bay 的 On the Rock → 17:00–19:00 第一排日落晚餐</td><td>车程 25–30 分钟；晚餐约 2 小时</td><td>Famiana →（约 11–13 km 车程）On the Rock</td><td>提前订 17:00 日落位；让司机等或留电话；主菜 250–850k ₫、拼盘 2.55–2.8M ₫（分享）、未含税服；半露天无冷气。</td></tr>
-<tr><td class="first">晚上</td><td>19:15 原车返程；约 19:45–20:00 回酒店；不再加项目</td><td>车程 25–30 分钟</td><td>On the Rock → Famiana</td><td>回房泡澡早睡，明天不赶早。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「10:15 Versailles → 午后酒店留白 → 17:00 On the Rock → 专车回」；晚起线「Versailles 换 14:00 下午场 + On the Rock 保持 17:00」；极懒线「酒店 SPA + 酒店晚餐（不出门）」。</li><li>早餐/早午餐：Top1 酒店早餐；Top2 若水疗前只吃水果/酸奶；Top3 水疗轻食（若套餐含）。午餐：Top1 酒店轻食；Top2 套餐轻食略过。</li><li>咖啡/甜品：Top1 Versailles 轻食/茶（以套餐为准）；Top2 酒店海滩酒吧；Top3 On the Rock 餐后甜品。</li><li>活动/体验：Top1 Versailles 泥浆浴+按摩；Top2 酒店 SPA 加钟（60–90 分钟，现场价目）；Top3 酒店泳池/烹饪课（周一/三/五，入住即报名，名额有限）；本日无演出/展览。</li><li>室内/雨天：Versailles 大部分为有遮/室内水疗；酒店餐厅、房间午睡、Fitness 06:00–20:00 都可替换。</li><li>场景/拍照：Top1 On the Rock 第一排海景与落日；Top2 Cua Lap 酒店沙滩落日；Top3 Versailles 庭园（以场地允许为准，不带手机入池）。</li><li>晚餐/夜宵：Top1 On the Rock；Top2 酒店餐厅（订不到/大雨替换）；Top3 Cua Lap 附近/夜市海鲜（需打车，非默认）。购物：酒店小卖店；珍珠/鱼露谨慎。</li></ul><p><strong>TopK 备选：</strong></p>
+<tr><td class="first">晚上</td><td>19:15 原车返程；约 19:45–20:00 回酒店；不再加项目</td><td>车程 25–30 分钟</td><td>On the Rock → Famiana</td><td>回房泡澡早睡，明天不赶早。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「10:15 Versailles → 午后酒店留白 → 17:00 On the Rock → 专车回」；晚起线「Versailles 换 14:00 下午场 + On the Rock 保持 17:00」；极懒线「酒店 SPA + 酒店晚餐（不出门）」。</li><li>早餐/早午餐：Top1 酒店早餐；Top2 若水疗前只吃水果/酸奶；Top3 水疗轻食（若套餐含）。午餐：Top1 酒店轻食；Top2 套餐轻食略过。</li><li>咖啡/甜品：Top1 Versailles 轻食/茶（以套餐为准）；Top2 酒店海滩酒吧；Top3 On the Rock 餐后甜品。</li><li>活动/体验：Top1 Versailles 泥浆浴+按摩；Top2 酒店 SPA 加钟（60–90 分钟，现场价目）；Top3 酒店泳池/烹饪课（周一/三/五，入住即报名，名额有限）；本日无演出/展览。</li><li>室内/雨天：Versailles 大部分为有遮/室内水疗；酒店餐厅、房间午睡、Fitness 06:00–20:00 都可替换。</li><li>场景/拍照：Top1 On the Rock 第一排海景与落日；Top2 Cua Lap 酒店沙滩落日；Top3 Versailles 庭园（以场地允许为准，不带手机入池）。</li><li>晚餐/夜宵：Top1 On the Rock；Top2 酒店餐厅（订不到/大雨替换）；Top3 Cua Lap 附近/夜市海鲜（需打车，非默认）。购物：酒店小卖店；珍珠/鱼露谨慎。</li></ul>
 <h3 id="day5">Day 5：不赶飞机 · 最后一小时海风</h3><div class="table-wrap" tabindex="0" aria-label="Day 5：不赶飞机 · 最后一小时海风 行程表，可横向滚动"><table class="days"><thead><tr><th>时段</th><th>安排</th><th>建议停留时间</th><th>移动顺序/交通</th><th>备注</th></tr></thead><tbody>
 <tr><td class="first">上午</td><td>07:00–10:30 酒店早餐、最后泳池/沙滩；10:50 前回房打包</td><td>约 3–3.5 小时</td><td>酒店内</td><td>湿衣分开装；护照/充电器/订单进随身包；不排新远门。</td></tr>
 <tr><td class="first">11:00–12:00</td><td>结账、退房（12:00）；可寄存行李</td><td>约 1 小时</td><td>酒店前台</td><td>晚退视房态另收费：13:00–16:00 日房价 30%；16:00–18:00 50%；18:00 后 100%；不保证。</td></tr>
 <tr><td class="first">午后（按时班）</td><td>轻午餐；若晚班机且有房态/体力，可加 Sunset Sanato；赶机者直接在酒店/机场轻食</td><td>约 1–1.5 小时</td><td>酒店内或短途车（10 分钟）</td><td>Sunset Sanato 不是主线固定项；赶机不为它冒风险。</td></tr>
 <tr><td class="first">起飞前 2.5–3 小时</td><td>7 座车出发去 PQC（约 10–15 分钟，官网 6 km）</td><td>车程 10–15 分钟 + 安检</td><td>Famiana →（6 km）PQC → 登机</td><td>前一晚确认车型/时间/航站楼；机场内留 2–2.5 小时更稳（国际航班还需看航司要求）。</td></tr>
-<tr><td class="first">晚上/返程</td><td>抵达出发地；行程结束</td><td>—</td><td>飞机</td><td>到家把这张手册留作下次的底稿。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「最后泳池/沙滩 → 12:00 退房 → 轻午餐 → 7 座车去 PQC」；晚班机延伸「申请晚退（视房态）或寄存行李 → Sunset Sanato/酒店慢午餐」；早班机简化「直接早餐 → 退房 → 机场」。</li><li>早餐/午餐：Top1 酒店早餐；Top2 酒店轻午餐；Top3 机场简餐；按起飞时刻倒推，不饿着赶机。</li><li>咖啡/甜品：酒店海滩酒吧（最后看一眼海）；若晚班机可 Sunset Sanato 饮品/长滩斜阳（备选）。</li><li>活动/体验：Top1 酒店最后泳池/沙滩；Top2 酒店 Fitness/散步；Top3 Sunset Sanato（仅宽裕时）；不排新演出/手作。</li><li>场景/拍照：Cua Lap 酒店沙滩/泳池最后合影；如晚班机，长滩巨象装置（备选，入口约 ±100 m 不确定）。</li><li>晚餐/夜宵：按航班在机场/机上；到出发地后自由。购物：机场最后补手信（咖啡豆可带，鱼露不随身带）。</li><li>早午餐/酒店：退房后仍可使用公共区域以酒店规定为准；不要假设免费晚退。</li></ul><p><strong>TopK 备选：</strong></p><p><strong>最后再提醒</strong>：① 4 成人用 7 座车；D3 半日专车谈好含等待总价（约 1.2–1.8M ₫/车）；② 提前 24h 确认 Famiana 接送与房费含早否；③ 现在就订：<strong>Safari 电子票（出票页核对当日价与是否含 Safari Bus）</strong>、Versailles 10:15、On the Rock 17:00、Crab House 13:15、Chuồn Chuồn 16:45；④ 泥浆订现营 <strong>Versailles</strong>，不要旧名 Galina；⑤ 夜市用新点；⑥ Crab House 认准 26 Nguyễn Trãi，别去 Ngô Quyền 旧点；⑦ 若在 2 月 6 日春节附近或 4 月出行，把 +20% 附加费、阵雨与提前预订再算进去。价格与营业状态以出行前 7 天复核为准。</p>
+<tr><td class="first">晚上/返程</td><td>抵达出发地；行程结束</td><td>—</td><td>飞机</td><td>到家把这张手册留作下次的底稿。</td></tr></tbody></table></div><p><strong>TopK 备选：</strong></p><ul class="doc-list"><li>主题路线：主线「最后泳池/沙滩 → 12:00 退房 → 轻午餐 → 7 座车去 PQC」；晚班机延伸「申请晚退（视房态）或寄存行李 → Sunset Sanato/酒店慢午餐」；早班机简化「直接早餐 → 退房 → 机场」。</li><li>早餐/午餐：Top1 酒店早餐；Top2 酒店轻午餐；Top3 机场简餐；按起飞时刻倒推，不饿着赶机。</li><li>咖啡/甜品：酒店海滩酒吧（最后看一眼海）；若晚班机可 Sunset Sanato 饮品/长滩斜阳（备选）。</li><li>活动/体验：Top1 酒店最后泳池/沙滩；Top2 酒店 Fitness/散步；Top3 Sunset Sanato（仅宽裕时）；不排新演出/手作。</li><li>场景/拍照：Cua Lap 酒店沙滩/泳池最后合影；如晚班机，长滩巨象装置（备选，入口约 ±100 m 不确定）。</li><li>晚餐/夜宵：按航班在机场/机上；到出发地后自由。购物：机场最后补手信（咖啡豆可带，鱼露不随身带）。</li><li>早午餐/酒店：退房后仍可使用公共区域以酒店规定为准；不要假设免费晚退。</li></ul>
 </section>
 <div class="foot"><span>富国岛 · 五日躺平 · 离线 / 打印手册 · 查核日 2026-12-25 · 出行前 7 天复核</span><a href="index.html">← 回到交互地图</a></div>
 </main>
